@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ffbe38' d='M9 6h13l-9 20H0zm16 0h6l-9 20h-6z'/%3E%3C/svg%3E"
+    />
+    <title>77Drift · 北岸</title>
+    <meta name="description" content="在富士山腳下 3.56 公里泥土賽道上，駕駛 Nissan Skyline GT-R R34 甩尾過彎。" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://fuji-drift.diffusion-0070.chatgpt.site/" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:title" content="77Drift · 北岸" />
+    <meta property="og:description" content="在富士山腳下 3.56 公里泥土賽道上，駕駛 Nissan Skyline GT-R R34 甩尾過彎。" />
+    <meta property="og:image" content="https://fuji-drift.diffusion-0070.chatgpt.site/og.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="藍色 Skyline GT-R 在湖邊碎石彎道甩尾，遠方是富士山。" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="77Drift · 北岸" />
+    <meta name="twitter:description" content="在富士山腳下 3.56 公里泥土賽道上，駕駛 Nissan Skyline GT-R R34 甩尾過彎。" />
+    <meta name="twitter:image" content="https://fuji-drift.diffusion-0070.chatgpt.site/og.jpg" />
+    <meta name="twitter:image:alt" content="藍色 Skyline GT-R 在湖邊碎石彎道甩尾，遠方是富士山。" />
+    <script type="module" crossorigin src="./assets/index-FvCnpyMN.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/i18n-K3oOv2Sw.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-B_nT4k-K.css">
+  </head>
+  <body>
+    <canvas tabindex="-1" data-i18n-aria="circuit" aria-label="北岸拉力賽道"></canvas>
+    <div id="map" hidden>
+      <div id="aerial">
+        <img data-i18n-alt="circuit" alt="北岸拉力賽道" draggable="false" />
+        <svg aria-hidden="true"><polyline /></svg>
+        <button id="marker" data-i18n-title="chooseStart" data-i18n-aria="chooseStart" title="選擇這個起點" aria-label="選擇這個起點"></button>
+      </div>
+    </div>
+    <header>
+      <div class="brand"><i></i><span>77<b>Drift</b></span></div>
+      <h1 data-i18n="northShore">北岸</h1>
+      <div id="subtitle"></div>
+      <div id="status"></div>
+    </header>
+    <div id="lap-hud">
+      <div class="drift-score"><strong id="points">0</strong> <span data-i18n="pts">分</span> <b id="combo"></b></div>
+      <div class="lap-stats">
+        <span class="lap-tag"><span data-i18n="lap">圈數</span> <span id="lap-number">1</span></span>
+        <span id="lap-clock"></span>
+        <span id="lap-distance"></span>
+      </div>
+      <progress id="lap-progress" max="1" value="0" data-i18n-aria="lapProgress" aria-label="圈速進度"></progress>
+    </div>
+    <div id="lap-banner" role="status" hidden>
+      <div class="finish-label"><span id="lap-label"></span><span id="lap-post"></span></div>
+      <div class="finish-result"><strong id="lap-score"></strong><span id="lap-time"></span></div>
+    </div>
+    <svg id="speedometer" viewBox="-120 -120 240 240" data-i18n-aria="instruments" aria-label="速度與引擎儀表">
+      <g fill="none" stroke="#ffffff40" stroke-width="13" aria-hidden="true">
+        <path id="scale" d="M-73.63 76.25 A106 106 0 1 1 73.63 76.25" pathLength="8500"/>
+        <use href="#scale" stroke="#f8fbff" id="sweep" stroke-dasharray="0 8500"/>
+        <use href="#scale" stroke="#ff4854" stroke-dasharray="0 7500 1000 0"/>
+        <g id="ticks"></g>
+        <path id="needle" d="M-2.5 -117H2.5L1.5 -94H-1.5Z" stroke="#172129" stroke-width="1" fill="#ffbd38"/>
+      </g>
+      <g fill="none" stroke-width="3">
+        <path d="M-42 -55 A69 69 0 0 1 42 -55" stroke="#ffffff90"/>
+        <path d="M-42 -55l4 5 M-22 -66l2 6 M0 -69v6 M22 -66l-2 6 M42 -55l-4 5" stroke="#ffffffbf" stroke-width="1.5"/>
+        <path id="boost-needle" d="M0 -74V-62" stroke="#ffbd38"/>
+      </g>
+      <text id="boost-label" y="-46" data-i18n="boost">渦輪</text>
+      <g transform="skewX(-10)">
+        <rect x="-65" y="-34" width="48" height="70" rx="2" fill="#ffbd38"/>
+        <text id="gear" x="-41" y="27" textLength="36" lengthAdjust="spacingAndGlyphs">1</text>
+        <text id="digits" x="30" y="9" textLength="81" lengthAdjust="spacingAndGlyphs"><tspan id="leading" aria-hidden="true">00</tspan><tspan id="speed">0</tspan></text>
+        <text id="units" x="15" y="32">KM/H</text>
+      </g>
+      <g id="nitro" class="available" role="img" data-i18n-aria="nitroAvailable" aria-label="氮氣可用" transform="translate(0 60) rotate(18)">
+        <path fill-rule="evenodd" d="M-5 -16H5V-13H2V-10Q8 -9 8 -4V13Q8 16 5 16H-5Q-8 16 -8 13V-4Q-8 -9 -2 -10V-13H-5Z M0 -5H5L1 2H5L-3 13L-1 5H-5Z"/>
+      </g>
+      <text id="rpm" y="94">RPM × 1000</text>
+    </svg>
+    <div id="actions">
+      <button id="play" aria-keyshortcuts="Enter">
+        <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M4 3a1 1 0 0 1 1.5-.87l12 7a1 1 0 0 1 0 1.74l-12 7A1 1 0 0 1 4 17Z"/></svg>
+        <span data-i18n="play">開始遊戲</span> <kbd aria-hidden="true">Enter</kbd>
+      </button>
+      <button id="scores" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 3H18V9A6 6 0 0 1 6 9ZM6 5H2V7Q2 12 7 12M18 5H22V7Q22 12 17 12M12 15V20M7 21H17"/>
+        </svg>
+        <span data-i18n="leaderboard">排行榜</span>
+      </button>
+      <div id="language" role="group" aria-label="語言">
+        <button type="button" data-lang="zh" aria-pressed="true">繁體中文</button>
+        <button type="button" data-lang="ko" aria-pressed="false">한국어</button>
+      </div>
+      <a id="github" href="https://github.com/diffusionstudio/fuji-drift" target="_blank" rel="noopener noreferrer"
+         data-i18n-aria="githubTitle" data-i18n-title="githubTitle" aria-label="在 GitHub 查看原作" title="在 GitHub 查看原作">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+        </svg>
+      </a>
+    </div>
+    <dialog id="rankings" aria-labelledby="board-title">
+      <div class="board-heading">
+        <div>
+          <div class="brand"><i></i> <span data-i18n="top100">北岸 · 前 100 名</span></div>
+          <div class="board-title-row">
+            <h2 id="board-title" data-i18n="leaderboard">排行榜</h2>
+            <div id="rules-help">
+              <button id="rules-info" data-i18n-aria="rulesInfo" aria-label="計分規則" aria-describedby="rules">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9.5"/>
+                  <path d="M12 11v5M12 7.5v.1"/>
+                </svg>
+              </button>
+              <p id="rules" role="tooltip" hidden></p>
+            </div>
+          </div>
+        </div>
+        <button id="dismiss" data-i18n-aria="closeBoard" aria-label="關閉排行榜" autofocus>
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 4L16 16M16 4L4 16"/>
+          </svg>
+        </button>
+      </div>
+      <div id="boards" role="group" data-i18n-aria="leaderboard" aria-label="排行榜">
+        <button data-board="drift" aria-pressed="true" data-i18n="drift">甩尾</button>
+        <button data-board="time" aria-pressed="false" data-i18n="timeAttack">計時賽</button>
+      </div>
+      <div id="personal" hidden></div>
+      <div id="standings" data-i18n-aria="top100" aria-label="北岸 · 前 100 名" role="region">
+        <table>
+          <thead><tr><th>#</th><th data-i18n="driver">車手</th><th data-i18n="points">分數</th><th data-i18n="drift">甩尾</th><th data-i18n="time">時間</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p id="board-status" role="status"></p>
+      </div>
+      <footer id="driver-footer" data-i18n-aria="driver" aria-label="車手">
+        <svg class="driver-helmet" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="20" fill="#203d46"/>
+          <path fill="#f5fafb" d="M9 25a12 12 0 0 1 21-11H18l1 5 10 3 2 5-10 3-4-3Z"/>
+          <path fill="#ffbd38" d="M20 15.5h11l1 6-11.5-3.6Z"/>
+          <path fill="#203d46" d="m8 20 8 2 2 2-10-2Z"/>
+          <circle cx="15.5" cy="16.5" r="1.5" fill="#203d46"/>
+        </svg>
+        <div>
+          <div id="driver-profile">
+            <strong id="driver-display"></strong>
+            <button id="edit-name" data-i18n-aria="editName" data-i18n-title="editName" aria-label="編輯車手名稱" title="編輯車手名稱" aria-controls="rename">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 16 16.5 3.5a2.83 2.83 0 0 1 4 4L8 20l-5 1Z M14 6l4 4"/>
+              </svg>
+            </button>
+          </div>
+          <form id="rename" hidden>
+            <input id="driver-name" required maxlength="14" autocomplete="off" spellcheck="false" data-i18n-aria="publicName" aria-label="公開車手名稱" />
+            <button type="submit" data-i18n="save">儲存</button>
+            <button type="button" id="cancel-name" data-i18n="cancel">取消</button>
+          </form>
+          <p id="name-status" role="status" data-i18n="nameHint">圈速成績會自動以這個公開名稱上傳。</p>
+        </div>
+      </footer>
+    </dialog>
+    <details id="shortcuts">
+      <summary data-i18n-aria="shortcuts" aria-label="鍵盤操作">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <rect x="1" y="5" width="22" height="14" rx="2"/>
+          <path d="M5 9h2m2 0h2m2 0h2m2 0h2M5 12h2m2 0h2m2 0h2m2 0h2M8 15h8"/>
+        </svg>
+        <span data-i18n="shortcuts">鍵盤操作</span>
+      </summary>
+      <h2 data-i18n="driving">駕駛</h2>
+      <dl>
+        <dt data-i18n="accelerate">加速</dt><dd><kbd>W</kbd> / <kbd>↑</kbd></dd>
+        <dt data-i18n="steer">轉向</dt><dd><kbd>A</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>→</kbd></dd>
+        <dt data-i18n="brakeReverse">煞車 / 倒車</dt><dd><kbd>S</kbd> / <kbd>↓</kbd></dd>
+        <dt data-i18n="throttle70">70% 油門</dt><dd><kbd>Z</kbd> + <kbd>W</kbd></dd>
+        <dt data-i18n="handbrake">手煞車</dt><dd><kbd>Space</kbd></dd>
+        <dt data-i18n="nitro">氮氣</dt><dd><kbd>Shift</kbd></dd>
+        <dt data-i18n="resetCar">重置車輛</dt><dd><kbd>R</kbd></dd>
+        <dt data-i18n="restart">重新開始</dt><dd><kbd>Shift</kbd> + <kbd>R</kbd></dd>
+      </dl>
+      <h2 data-i18n="general">一般</h2>
+      <dl>
+        <dt data-i18n="toggleHud">顯示 / 隱藏介面</dt><dd><kbd>H</kbd></dd>
+        <dt data-i18n="toggleSound">開啟 / 關閉聲音</dt><dd><kbd>N</kbd></dd>
+      </dl>
+    </details>
+    <button id="north" data-i18n-title="openMap" data-i18n-aria="openMap" title="開啟地圖 (M)" aria-label="開啟地圖 (M)">
+      <b>N</b>
+      <svg viewBox="0 0 32 32">
+        <path d="M16 1 5 29 16 22Z" fill="#fff" />
+        <path d="M16 1 27 29 16 22Z" fill="#ffb632" />
+      </svg>
+    </button>
+    <button id="sound" title="開啟聲音 (N)" aria-label="開啟聲音 (N)" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor" />
+        <path class="on" d="M15.5 8.5a5 5 0 0 1 0 7m3-10a9 9 0 0 1 0 13" />
+        <path class="off" d="m16 10 5 5m0-5-5 5" />
+      </svg>
+    </button>
+    <div id="pedals">
+      <button data-key="ArrowLeft" data-i18n-aria="steerLeft" aria-label="向左轉">◀</button>
+      <button data-key="ArrowRight" data-i18n-aria="steerRight" aria-label="向右轉">▶</button>
+      <button data-key="Space" data-i18n="slide">甩尾</button>
+      <button data-key="ArrowDown" data-i18n="brake">煞車</button>
+      <button data-key="ShiftLeft" data-i18n="nitro">氮氣</button>
+      <button data-key="ArrowUp" data-i18n="gas">油門</button>
+    </div>
+    <div id="loading" data-i18n="loading">載入北岸賽道…</div>
+    <dialog id="mobile-notice" aria-labelledby="mobile-title" aria-describedby="mobile-description">
+      <form method="dialog">
+        <div class="brand"><i></i><span>77<b>Drift</b></span></div>
+        <svg width="112" height="88" viewBox="0 0 112 88" fill="none" aria-hidden="true">
+          <rect x="3" y="3" width="106" height="65" rx="6" fill="#10232a" stroke="#fff" stroke-width="4"/>
+          <path d="M56 69v14M36 83h40" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="82" cy="24" r="10" fill="#ffbd38"/>
+          <path d="M6 54Q26 46 43 21H55Q72 44 106 54V65H6Z" fill="#365d60"/>
+          <path d="M31 36 43 21H55L68 35 55 31 50 36 45 30Z" fill="#fff"/>
+          <path d="M43 66C44 55 83 55 53 45 91 54 60 59 61 66Z" fill="#ffbd38"/>
+        </svg>
+        <h2 id="mobile-title" data-i18n="mobileTitle">請用電腦遊玩</h2>
+        <p id="mobile-description" data-i18n="mobileDesc">手機和平板不支援，請在電腦上開啟這個連結遊玩。</p>
+        <button type="button" id="copy-link">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2"/>
+          </svg>
+          <span aria-live="polite" data-i18n="copyLink">複製連結</span>
+        </button>
+        <button data-i18n="continueAnyway">仍要繼續</button>
+      </form>
+    </dialog>
+  </body>
+</html>
