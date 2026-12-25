@@ -1,0 +1,1 @@
+export{bt as preloadScene}from"./materials-BUT9BUor.js";
